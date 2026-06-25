@@ -10,7 +10,7 @@ hf_token = os.environ["HF_TOKEN"]
 dataset = load_dataset(
     "Umer112233/employee-burnout-turnover-prediction-800k",
     split="train",
-    use_auth_token=hf_token
+    token=hf_token
 )
 df = dataset.to_pandas()
 
