@@ -22,7 +22,7 @@ jobs:
 
       - name: Run ingest script
         env:
-          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python ingest.py
         #testcommit
