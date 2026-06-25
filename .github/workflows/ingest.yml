@@ -1,6 +1,8 @@
 name: Ingest HuggingFace Dataset
 
 on:
+  schedule:
+    - cron: "0 0 * * *"   # chạy tự động lúc 0h sáng mỗi ngày
   workflow_dispatch:       # cho phép chạy thủ công từ tab Actions
 
 jobs:
