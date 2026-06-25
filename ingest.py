@@ -18,7 +18,7 @@ print(f"✅ Đã tải xong {len(df):,} dòng dữ liệu từ Hugging Face.")
 
 print("🔄 Đang kết nối và ingest dữ liệu vào MotherDuck...")
 # 3. Kết nối thẳng vào database "BRONZE LAYER" để kích hoạt chế độ Read-Write
-con = duckdb.connect("motherduck:BRONZE LAYER")
+con = duckdb.connect("motherduck:BRONZELAYER")
 
 # 4. Tạo hoặc ghi đè bảng bronze_employee nằm trong schema main của database BRONZE LAYER
 con.execute("CREATE OR REPLACE TABLE main.bronze_employee AS SELECT * FROM df;")
@@ -26,4 +26,4 @@ con.execute("CREATE OR REPLACE TABLE main.bronze_employee AS SELECT * FROM df;")
 # 5. Đóng kết nối một cách chủ động để đồng bộ hoàn toàn dữ liệu lên Cloud đám mây
 con.close()
 
-print("🚀 [SUCCESS] Dữ liệu đã chảy thẳng vào MotherDuck BRONZE LAYER hoàn tất!")
+print("🚀 [SUCCESS] Dữ liệu đã chảy thẳng vào MotherDuck BRONZELAYER hoàn tất!")
