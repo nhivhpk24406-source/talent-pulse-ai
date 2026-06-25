@@ -18,7 +18,7 @@ jobs:
           python-version: "3.10"
 
       - name: Install dependencies
-        run: pip install "duckdb[motherduck]" pandas datasets
+        run: pip install duckdb==1.5.2 motherduck pandas datasets
 
       - name: Run ingest script
         env:
