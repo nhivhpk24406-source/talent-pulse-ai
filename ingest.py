@@ -19,5 +19,5 @@ con = duckdb.connect("motherduck:")
 
 # 3. Ingest vào Bronze Layer
 con.execute("CREATE TABLE IF NOT EXISTS bronze_employee AS SELECT * FROM df")
-
+#test
 print("✅ Hugging Face dataset ingested into MotherDuck Bronze Layer")
