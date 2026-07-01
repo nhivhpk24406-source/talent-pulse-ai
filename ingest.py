@@ -6,7 +6,7 @@ from datasets import load_dataset
 md_token = os.environ.get("MOTHERDUCK_TOKEN")
 hf_token = os.environ.get("HF_TOKEN")
 
-print("🔄 Đang tải dữ liệu từ Hugging Face...")
+print("Đang tải dữ liệu từ Hugging Face...")
 # 2. Tải dữ liệu từ Hugging Face dưới dạng Pandas DataFrame
 dataset = load_dataset(
     "Umer112233/employee-burnout-turnover-prediction-800k",
@@ -14,9 +14,9 @@ dataset = load_dataset(
     token=hf_token
 )
 df = dataset.to_pandas()
-print(f"✅ Đã tải xong {len(df):,} dòng dữ liệu từ Hugging Face.")
+print(f"Đã tải xong {len(df):,} dòng dữ liệu từ Hugging Face.")
 
-print("🔄 Đang kết nối và ingest dữ liệu vào MotherDuck...")
+print("Đang kết nối và ingest dữ liệu vào MotherDuck...")
 # 3. Kết nối thẳng vào database "BRONZE LAYER" để kích hoạt chế độ Read-Write
 con = duckdb.connect("motherduck:BRONZE")
 
@@ -26,4 +26,4 @@ con.execute("CREATE OR REPLACE TABLE main.bronze_employee AS SELECT * FROM df;")
 # 5. Đóng kết nối một cách chủ động để đồng bộ hoàn toàn dữ liệu lên Cloud đám mây
 con.close()
 
-print("🚀 [SUCCESS] Dữ liệu đã chảy thẳng vào MotherDuck BRONZE hoàn tất!")
+print("[SUCCESS] Dữ liệu đã chảy thẳng vào MotherDuck BRONZE hoàn tất!")
